@@ -1,9 +1,9 @@
 module Main (main) where
 
-import Math.Matrix (rows, cols)
+import Math.Matrix (dimensions)
 
 main :: IO ()
 main = do
-    let matrix = [[1, 2, 3], [4, 5, 6]]
-    print (rows matrix)
-    print (cols matrix)
+    print (dimensions [[1, 2, 3], [4, 5, 6]])
+    print (dimensions [[1, 2], [3]])
+    print (dimensions [])
