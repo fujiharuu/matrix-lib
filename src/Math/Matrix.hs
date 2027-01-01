@@ -3,7 +3,7 @@ module Math.Matrix where
 type Matrix = [[Int]]
 
 rows :: Matrix -> Int
-rows matrix = length matrix
+rows = length
 
 cols :: Matrix -> Int
 cols [] = 0
