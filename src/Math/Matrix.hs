@@ -1,5 +1,7 @@
 module Math.Matrix where
 
+type Matrix = [[Int]]
+
 rows :: [[Int]] -> Int
 rows matrix = length matrix
 
@@ -15,3 +17,6 @@ dimensions matrix =
   where
     columnCount = cols matrix
     sameWidth row = length row == columnCount
+
+scale :: Int -> Matrix -> Matrix
+scale factor = map (map (* factor))
