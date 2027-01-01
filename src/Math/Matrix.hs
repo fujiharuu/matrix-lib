@@ -1,4 +1,12 @@
-module Math.Matrix where
+module Math.Matrix
+    ( Matrix
+    , rows
+    , cols
+    , dims
+    , scale
+    , generate
+    , transpose
+    ) where
 
 import Control.Monad (replicateM)
 import qualified Data.List as List
