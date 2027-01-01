@@ -9,14 +9,14 @@ cols :: Matrix -> Int
 cols [] = 0
 cols (row : _) = length row
 
-dimensions :: Matrix -> Maybe (Int, Int)
-dimensions matrix =
-    if all sameWidth matrix
-        then Just (rows matrix, columnCount)
-        else Nothing
+dims :: Matrix -> Maybe [Int]
+dims mx =
+  if all fits mx
+    then Just [rows mx, width]
+    else Nothing
   where
-    columnCount = cols matrix
-    sameWidth row = length row == columnCount
+    width = cols mx
+    fits row = length row == width
 
 scale :: Int -> Matrix -> Matrix
 scale factor = map (map (* factor))
