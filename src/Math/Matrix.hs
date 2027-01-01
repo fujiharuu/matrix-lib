@@ -1,6 +1,7 @@
 module Math.Matrix where
 
 import Control.Monad (replicateM)
+import qualified Data.List as List
 import System.Random (randomRIO)
 
 type Matrix = [[Int]]
@@ -29,3 +30,9 @@ generate (n, m) (lo, hi)
     | n < 0 || m < 0 = fail "Matrix dimensions must be non-negative"
     | lo > hi = fail "Invalid random range"
     | otherwise = replicateM n (replicateM m (randomRIO (lo, hi)))
+
+transpose :: Matrix -> Maybe Matrix
+transpose mx =
+    case dims mx of
+        Nothing -> Nothing
+        Just _ -> Just (List.transpose mx)

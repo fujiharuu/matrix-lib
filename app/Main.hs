@@ -1,6 +1,6 @@
 module Main (main) where
 
-import Math.Matrix (dims, generate, scale)
+import Math.Matrix (dims, generate, scale, transpose)
 
 main :: IO ()
 main = do
@@ -10,3 +10,8 @@ main = do
     print (scale 10 [[1, 2], [3, 4]])
     mx <- generate (2, 3) (-5, 5)
     mapM_ print mx
+
+    putStrLn "Transposed matrix:"
+    case transpose mx of
+        Nothing -> putStrLn "Matrix rows have different lengths."
+        Just transposed -> mapM_ print transposed
