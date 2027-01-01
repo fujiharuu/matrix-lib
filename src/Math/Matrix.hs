@@ -40,7 +40,6 @@ generate (n, m) (lo, hi)
   | otherwise = replicateM n (replicateM m (randomRIO (lo, hi)))
 
 transpose :: Matrix -> Maybe Matrix
-transpose mx =
-  case dims mx of
-    Nothing -> Nothing
-    Just _ -> Just (List.transpose mx)
+transpose mx = do
+    _ <- dims mx
+    Just (List.transpose mx)
