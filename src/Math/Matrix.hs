@@ -2,14 +2,14 @@ module Math.Matrix where
 
 type Matrix = [[Int]]
 
-rows :: [[Int]] -> Int
+rows :: Matrix -> Int
 rows matrix = length matrix
 
-cols :: [[Int]] -> Int
+cols :: Matrix -> Int
 cols [] = 0
 cols (row : _) = length row
 
-dimensions :: [[Int]] -> Maybe (Int, Int)
+dimensions :: Matrix -> Maybe (Int, Int)
 dimensions matrix =
     if all sameWidth matrix
         then Just (rows matrix, columnCount)
