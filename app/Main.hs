@@ -9,4 +9,4 @@ main = do
     print (dims [])
     print (scale 10 [[1, 2], [3, 4]])
     mx <- generate (2, 3) (-5, 5)
-    print mx
+    mapM_ print mx
