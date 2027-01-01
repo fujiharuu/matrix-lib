@@ -1,6 +1,6 @@
 module Main (main) where
 
-import Math.Matrix (dims, scale)
+import Math.Matrix (dims, generate, scale)
 
 main :: IO ()
 main = do
@@ -8,3 +8,5 @@ main = do
     print (dims [[1, 2], [3]])
     print (dims [])
     print (scale 10 [[1, 2], [3, 4]])
+    mx <- generate (2, 3) (-5, 5)
+    print mx
